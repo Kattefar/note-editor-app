@@ -8,10 +8,10 @@ Dine noter gemmes kun i din egen browser. Intet sendes nogen steder hen.
 
 ## Sæt det op (Chrome)
 
-1. Hent filerne: tryk på den grønne knap **Code** øverst på siden, og vælg
-   **Download ZIP**. Pak zip-filen ud et sted, hvor den kan blive liggende.
+1. Hent udvidelsen: https://kattefar.github.io/note-editor-app/extension.zip. Pak den ud et sted, hvor den kan
+   blive liggende. Det er kun den, du skal bruge: appen kører fra adressen.
 2. Åbn `chrome://extensions`, og slå **Udviklertilstand** til (øverst til højre).
-3. Klik **Indlæs upakket**, og vælg mappen `extension` i den udpakkede mappe.
+3. Klik **Indlæs upakket**, og vælg den udpakkede mappe `extension`.
 4. Åbn https://kattefar.github.io/note-editor-app/
 
 Chrome sætter kun genvejene, første gang udvidelsen indlæses. Passer de ikke,
@@ -30,6 +30,7 @@ så sæt dem på `chrome://extensions/shortcuts`.
 
 ## Ny udgave
 
-Hent zip-filen igen, og læg den nye mappe `extension` i stedet for den gamle.
+Hent `extension.zip` igen, og læg den nye mappe `extension` i stedet for den
+gamle.
 Klik på den runde pil ved udvidelsen på `chrome://extensions`, og genindlæs
 appen. Noterne bliver liggende.
