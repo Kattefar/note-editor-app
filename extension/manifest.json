@@ -1,0 +1,103 @@
+{
+  "manifest_version": 3,
+  "name": "Note Editor – Capture",
+  "version": "0.1.0",
+  "description": "Gem markeret tekst fra en webside i Note Editor.",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://kattefar.github.io/note-editor-app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Vis eller skjul noterne oven på siden"
+  },
+  "options_ui": {
+    "page": "layouts.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "overlay.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://kattefar.github.io/note-editor-app/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "https://kattefar.github.io/note-editor-app/*"
+      ],
+      "js": [
+        "pointer.js",
+        "layouts.js",
+        "picker.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "https://kattefar.github.io/note-editor-app/*"
+      ],
+      "js": [
+        "overlay.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Vis eller skjul noterne oven på siden"
+    },
+    "save-under-pointer": {
+      "suggested_key": {
+        "default": "Ctrl+Space",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Gem markeret tekst, eller teksten under musen, i noter"
+    },
+    "save-field-under-pointer": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Space",
+        "mac": "Alt+Shift+F"
+      },
+      "description": "Indsæt rækken under musen (fx \"Vejkode: 0111\") som et udfyldt flettefelt"
+    },
+    "insert-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Indsæt den åbne fane som færdig tekst i tekstfeltet under musen"
+    }
+  }
+}

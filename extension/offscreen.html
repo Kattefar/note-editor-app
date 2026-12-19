@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- Hidden page (chrome.offscreen) that holds the app in "store mode".
+     As a top-level extension page with access to the app's address, the app
+     inside it sees the same notes database as the app's own tab, which
+     the overlay panel can't (see app/src/remote.ts). -->
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<iframe id="store"></iframe>
+<script src="config.js"></script>
+<script src="offscreen.js"></script>
+</body>
+</html>
